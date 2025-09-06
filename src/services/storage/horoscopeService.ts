@@ -1,3 +1,4 @@
+// Import types for Horoscope and ZodiacSign
 import { Horoscope, ZodiacSign } from '../../types';
 
 // Mock horoscope data for offline use
@@ -100,14 +101,16 @@ const MOCK_HOROSCOPES: Record<ZodiacSign, Omit<Horoscope, 'sign' | 'date'> & { e
   }
 };
 
+// Define the horoscopeService object with methods for fetching horoscope data
 export const horoscopeService = {
+  // Fetch horoscope for a given zodiac sign
   async getHoroscope(sign: ZodiacSign, useMockData: boolean = false): Promise<Horoscope> {
     // If mock data is requested, skip API call entirely
     if (useMockData) {
       return {
-        sign,
-        date: new Date().toISOString().split('T')[0],
-        ...MOCK_HOROSCOPES[sign]
+        sign, // Set the zodiac sign
+        date: new Date().toISOString().split('T')[0], // Set today's date
+        ...MOCK_HOROSCOPES[sign] // Use mock data for the sign
       };
     }
     
@@ -118,37 +121,37 @@ export const horoscopeService = {
       
       // Try to fetch from API first
       const response = await fetch(`https://aztro.sameerkumar.website/?sign=${sign}&day=today`, {
-        signal: controller.signal
+        signal: controller.signal // Use abort controller to handle timeout
       });
       
-      clearTimeout(timeoutId);
+      clearTimeout(timeoutId); // Clear timeout if fetch is successful
       
       if (response.ok) {
-        const data = await response.json();
+        const data = await response.json(); // Parse response data
         return {
-          sign,
-          date: new Date().toISOString().split('T')[0],
-          horoscope: data.description || MOCK_HOROSCOPES[sign].horoscope,
-          compatibility: data.compatibility || MOCK_HOROSCOPES[sign].compatibility,
-          mood: data.mood || MOCK_HOROSCOPES[sign].mood,
-          luckyNumber: data.lucky_number || MOCK_HOROSCOPES[sign].luckyNumber,
-          luckyColor: data.color || MOCK_HOROSCOPES[sign].luckyColor,
-          element: MOCK_HOROSCOPES[sign].element
+          sign, // Set the zodiac sign
+          date: new Date().toISOString().split('T')[0], // Set today's date
+          horoscope: data.description || MOCK_HOROSCOPES[sign].horoscope, // Use API data or fallback to mock
+          compatibility: data.compatibility || MOCK_HOROSCOPES[sign].compatibility, // Use API data or fallback to mock
+          mood: data.mood || MOCK_HOROSCOPES[sign].mood, // Use API data or fallback to mock
+          luckyNumber: data.lucky_number || MOCK_HOROSCOPES[sign].luckyNumber, // Use API data or fallback to mock
+          luckyColor: data.color || MOCK_HOROSCOPES[sign].luckyColor, // Use API data or fallback to mock
+          element: MOCK_HOROSCOPES[sign].element // Use mock data for element
         };
       }
     } catch (error) {
       if (error.name === 'AbortError') {
-        console.log('API call timed out, using mock data');
+        console.log('API call timed out, using mock data'); // Log timeout
       } else {
-        console.log('API call failed, using mock data:', error);
+        console.log('API call failed, using mock data:', error); // Log other errors
       }
     }
 
     // Fallback to mock data (fast response)
     return {
-      sign,
-      date: new Date().toISOString().split('T')[0],
-      ...MOCK_HOROSCOPES[sign]
+      sign, // Set the zodiac sign
+      date: new Date().toISOString().split('T')[0], // Set today's date
+      ...MOCK_HOROSCOPES[sign] // Use mock data for the sign
     };
   }
 };

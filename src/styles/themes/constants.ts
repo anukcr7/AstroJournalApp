@@ -1,14 +1,16 @@
+// Import ZodiacSignInfo type for type safety
 import { ZodiacSignInfo } from '../../types';
 
+// Define an array of zodiac signs with their details
 export const ZODIAC_SIGNS: ZodiacSignInfo[] = [
   {
-    sign: 'aries',
-    name: 'Aries',
-    symbol: '♈',
-    element: 'Fire',
-    dates: 'Mar 21 - Apr 19',
-    color: '#FF6B6B',
-    gradient: ['#FF6B6B', '#FF8E8E']
+    sign: 'aries', // Zodiac sign identifier
+    name: 'Aries', // Display name
+    symbol: '♈', // Symbol for the sign
+    element: 'Fire', // Element associated with the sign
+    dates: 'Mar 21 - Apr 19', // Date range for the sign
+    color: '#FF6B6B', // Primary color for the sign
+    gradient: ['#FF6B6B', '#FF8E8E'] // Gradient colors for the sign
   },
   {
     sign: 'taurus',
@@ -110,87 +112,92 @@ export const ZODIAC_SIGNS: ZodiacSignInfo[] = [
     gradient: ['#F1948A', '#F3B4AA']
   }
 ];
+
+// Define color constants for the app's theme
 export const COLORS = {
   // Vibrant & Colorful Theme
-  primary: '#2D3436',
-  primaryLight: '#A5B4FC',
-  secondary: '#636E72',
-  accent: '#00B894',
+  primary: '#2D3436', // Primary color
+  primaryLight: '#A5B4FC', // Light variant of primary color
+  secondary: '#636E72', // Secondary color
+  accent: '#00B894', // Accent color
   
   // Background Colors
-  background: '#F8FAFC',
-  surface: '#FFFFFF',
-  card: '#FFFFFF',
-  elevated: '#F1F5F9',
+  background: '#F8FAFC', // Main background color
+  surface: '#FFFFFF', // Surface color for cards and modals
+  card: '#FFFFFF', // Card background color
+  elevated: '#F1F5F9', // Elevated surface color
   
   // Text Colors
-  text: '#1E293B',
-  textSecondary: '#475569',
-  textMuted: '#94A3B8',
+  text: '#1E293B', // Primary text color
+  textSecondary: '#475569', // Secondary text color
+  textMuted: '#94A3B8', // Muted text color
   
   // Vibrant Accent Colors
-  success: '#10B981',
-  warning: '#F59E0B',
-  error: '#EF4444',
-  info: '#3B82F6',
+  success: '#10B981', // Success color
+  warning: '#F59E0B', // Warning color
+  error: '#EF4444', // Error color
+  info: '#3B82F6', // Info color
   
   // Additional Vibrant Colors
-  purple: '#8B5CF6',
-  pink: '#EC4899',
-  orange: '#F97316',
-  teal: '#14B8A6',
-  indigo: '#6366F1',
-  yellow: '#EAB308',
-  red: '#DC2626',
-  blue: '#2563EB',
+  purple: '#8B5CF6', // Purple color
+  pink: '#EC4899', // Pink color
+  orange: '#F97316', // Orange color
+  teal: '#14B8A6', // Teal color
+  indigo: '#6366F1', // Indigo color
+  yellow: '#EAB308', // Yellow color
+  red: '#DC2626', // Red color
+  blue: '#2563EB', // Blue color
   
   // Special Colors
-  border: '#E2E8F0',
-  shadow: 'rgba(0, 0, 0, 0.08)',
-  overlay: 'rgba(0, 0, 0, 0.5)',
+  border: '#E2E8F0', // Border color
+  shadow: 'rgba(0, 0, 0, 0.08)', // Shadow color
+  overlay: 'rgba(0, 0, 0, 0.5)', // Overlay color for modals
   
   // Gradient Colors
-  gradientStart: '#667EEA',
-  gradientEnd: '#764BA2',
-  warmGradientStart: '#FF9A9E',
-  warmGradientEnd: '#FECFEF',
-  coolGradientStart: '#A8EDEA',
-  coolGradientEnd: '#FED6E3',
+  gradientStart: '#667EEA', // Start color for gradients
+  gradientEnd: '#764BA2', // End color for gradients
+  warmGradientStart: '#FF9A9E', // Start color for warm gradients
+  warmGradientEnd: '#FECFEF', // End color for warm gradients
+  coolGradientStart: '#A8EDEA', // Start color for cool gradients
+  coolGradientEnd: '#FED6E3', // End color for cool gradients
 };
 
+// Define spacing constants for consistent layout
 export const SPACING = {
-  xs: 4,
-  sm: 8,
-  md: 16,
-  lg: 24,
-  xl: 32,
-  xxl: 48,
-  xxxl: 64
+  xs: 4, // Extra small spacing
+  sm: 8, // Small spacing
+  md: 16, // Medium spacing
+  lg: 24, // Large spacing
+  xl: 32, // Extra large spacing
+  xxl: 48, // Double extra large spacing
+  xxxl: 64 // Triple extra large spacing
 };
 
+// Define font constants for consistent typography
 export const FONTS = {
-  regular: 'System',
-  medium: 'System',
-  bold: 'System',
+  regular: 'System', // Regular font
+  medium: 'System', // Medium font
+  bold: 'System', // Bold font
   sizes: {
-    xs: 12,
-    sm: 14,
-    md: 16,
-    lg: 18,
-    xl: 20,
-    xxl: 24,
-    xxxl: 32,
-    display: 36
+    xs: 12, // Extra small font size
+    sm: 14, // Small font size
+    md: 16, // Medium font size
+    lg: 18, // Large font size
+    xl: 20, // Extra large font size
+    xxl: 24, // Double extra large font size
+    xxxl: 32, // Triple extra large font size
+    display: 36 // Display font size
   }
 };
 
+// Define shadow constants for consistent shadow effects
 export const SHADOWS = {
   small: {
-    shadowColor: COLORS.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 1,
-    shadowRadius: 4,
-    elevation: 2,
+    shadowColor: COLORS.shadow, // Shadow color
+    shadowOffset: { width: 0, height: 2 }, // Shadow offset
+    shadowOpacity: 1, // Shadow opacity
+    shadowRadius: 4, // Shadow radius
+    elevation: 2, // Elevation for Android
   },
   medium: {
     shadowColor: COLORS.shadow,
@@ -208,17 +215,18 @@ export const SHADOWS = {
   }
 };
 
+// Define animation constants for consistent animation effects
 export const ANIMATIONS = {
   duration: {
-    fast: 200,
-    normal: 300,
-    slow: 500
+    fast: 200, // Fast animation duration
+    normal: 300, // Normal animation duration
+    slow: 500 // Slow animation duration
   },
   easing: {
-    ease: 'ease',
-    easeIn: 'ease-in',
-    easeOut: 'ease-out',
-    easeInOut: 'ease-in-out'
+    ease: 'ease', // Ease easing function
+    easeIn: 'ease-in', // Ease-in easing function
+    easeOut: 'ease-out', // Ease-out easing function
+    easeInOut: 'ease-in-out' // Ease-in-out easing function
   }
 };
 
